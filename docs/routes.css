@@ -1,0 +1,41 @@
+/* Shared reading hierarchy; colors reinforce labels and spacing. */
+.home .states{display:grid;gap:12px;padding:0}
+.home .states::before,.home .states::after{content:none}
+.home .states li{margin:0;border:0;animation:none}
+.home .states li:not(.urgent)>a,.home .states .soon>div,.cardlist li>a,.cardlist li.soon>div{display:block;padding:clamp(13px,2.6vw,20px);border:1px solid var(--line);border-inline-start:5px solid var(--route-accent,var(--acc));border-radius:10px;background:var(--card);overflow-wrap:anywhere;transition:background-color .18s}
+.home .states a[href$="#suprovid"]{--route-accent:var(--sun);background:color-mix(in srgb,var(--card) 89%,var(--sun))}
+.home .states a[href="kudy-zvernutys.html"]{--route-accent:#47806f}
+.home .states a[href="1d-dokumenty-na-ruky.html"]{--route-accent:#96734f}
+.home .states .soon>div,.cardlist li.soon>div{border-style:dashed;border-inline-start-width:1px;background:transparent}
+.home .states .urgent>a{padding:clamp(13px,2.6vw,20px);border-radius:10px;transition:none}
+.home .states a:focus-visible,.cardlist a:focus-visible{outline-color:var(--acc)}
+.cardlist{display:grid;gap:12px;padding-inline-start:0}
+.cardlist::before,.cardlist::after{content:none}
+.cardlist li{margin:0;border:0;animation:none}
+@media (hover:hover){.home .states li:not(.urgent)>a:hover,.cardlist li>a:hover{background:color-mix(in srgb,var(--card) 87%,var(--acc))}}
+.doc #kroky>ol{display:grid;gap:12px;margin:1em 0;padding-inline-start:1.5em}
+.doc #kroky>ol>li{margin:0;padding:clamp(12px,2vw,19px);border:1px solid var(--line);border-inline-start:4px solid var(--acc);border-radius:9px;background:var(--card);overflow-wrap:anywhere}
+.doc #kroky>ol>li::marker{color:var(--acc);font-weight:700}
+.doc #kroky>ol>li>strong{display:block;margin:0 0 .22em;font-size:1.12em;line-height:1.28}
+.doc article #kudy,.doc article #vidmovyly{border:1px solid var(--line);border-inline-start:4px solid var(--acc);border-radius:10px;padding:clamp(14px,2vw,22px);background:var(--card)}
+.doc article #vidmovyly{border-inline-start-color:var(--sun)}
+.doc #kudy>ul>li,.doc #vidmovyly>ul>li{padding-block:.45em;border-bottom:1px solid var(--line)}
+.doc #kudy>ul>li:last-child,.doc #vidmovyly>ul>li:last-child{border-bottom:0}
+.doc .guide{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(15px,2.5vw,24px)}
+.guide .guide-label{display:inline-block;color:var(--acc);font-size:.85em;letter-spacing:.05em;font-weight:700;margin:0 0 .5em}
+.guide .guide-intro{margin-bottom:.65em}
+.guide .guide-caption{font-size:.88em;color:var(--mut);margin:0 0 14px}
+.guide .guide-steps{display:grid;gap:12px;margin:0 0 18px;padding-inline-start:1.55em}
+.guide .guide-steps>li{background:var(--bg);padding:12px;border:1px solid var(--line);border-radius:10px;margin:0;min-width:0;overflow-wrap:anywhere}
+.guide .guide-steps>li::marker{color:var(--acc);font-weight:700}
+.guide .guide-steps h3{margin:0 0 .45em;font-size:1.04em;line-height:1.25}
+.guide .guide-steps p{margin:0}
+.guide .tap-target{font-weight:700;padding:.04em .32em;border-radius:5px;background:var(--sun);color:var(--sunink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.guide .guide-fallback{padding:12px 14px;border-inline-start:4px solid var(--sun);background:color-mix(in srgb,var(--card) 90%,var(--sun));border-radius:7px;margin:0 0 12px}
+.guide .guide-fallback p{margin:0}
+.guide .guide-fallback p+p{margin-top:.3em}
+.guide .guide-source{font-size:.89em;margin:0}
+@media (min-width:700px){.guide .guide-steps{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}}
+@media (prefers-reduced-motion:reduce){.home .states *,.cardlist *{animation:none!important;transition:none!important}}
+
+.doc a:focus-visible{outline-color:var(--acc)}
